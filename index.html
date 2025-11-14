@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Classic Snake game - fast, responsive, mobile-friendly" />
+    <title>Snake</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Snake</h1>
+      <div class="scoreboard">
+        <div>Score: <span id="score">0</span></div>
+        <div>Best: <span id="bestScore">0</span></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="game-wrapper">
+        <canvas id="game" width="480" height="480" aria-label="Snake game" role="img"></canvas>
+        <div id="overlay" class="overlay hidden" aria-live="polite">
+          <div class="card">
+            <h2 id="overlayTitle">Paused</h2>
+            <p id="overlaySubtitle">Press Space or tap Resume</p>
+            <div class="actions">
+              <button id="resumeBtn" class="btn primary">Resume</button>
+              <button id="restartBtn" class="btn">Restart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="controls">
+        <div class="control-row">
+          <button id="btnUp" class="dpad" aria-label="Move up">?</button>
+        </div>
+        <div class="control-row">
+          <button id="btnLeft" class="dpad" aria-label="Move left">?</button>
+          <button id="btnPause" class="btn" aria-label="Pause or resume">?</button>
+          <button id="btnRight" class="dpad" aria-label="Move right">?</button>
+        </div>
+        <div class="control-row">
+          <button id="btnDown" class="dpad" aria-label="Move down">?</button>
+        </div>
+      </section>
+
+      <section class="settings">
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="1" max="10" step="1" value="6" />
+        <span id="speedValue">6</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Use arrow keys or WASD. Space to pause.</span>
+    </footer>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
